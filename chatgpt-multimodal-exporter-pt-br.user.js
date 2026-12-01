@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ChatGPT-Multimodal-Exporter PT-BR
 // @namespace    chatgpt-multimodal-exporter-ptbr
-// @version      0.7.2
+// @version      0.7.3
 // @author       ha0xin
 // @description  Exporta conversas do ChatGPT em JSON e arquivos multimodais (imagens, áudio e sandbox)
 // @license      MIT
@@ -157,6 +157,42 @@
   }
   const styleCss = ".cgptx-mini-wrap{position:fixed;right:16px;bottom:16px;z-index:2147483647;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}.cgptx-mini-badge{font-size:12px;padding:4px 8px;border-radius:999px;background:#fff;color:#374151;border:1px solid #e5e7eb;max-width:260px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;box-shadow:0 2px 5px #0000000d}.cgptx-mini-badge.ok{background:#ecfdf5;border-color:#a7f3d0;color:#047857}.cgptx-mini-badge.bad{background:#fef2f2;border-color:#fecaca;color:#b91c1c}.cgptx-mini-btn-row{display:flex;gap:8px}.cgptx-mini-btn{width:48px;height:48px;border-radius:50%;border:1px solid #e5e7eb;cursor:pointer;background:#fff;color:#4b5563;box-shadow:0 4px 12px #00000014;display:flex;align-items:center;justify-content:center;font-size:22px;transition:all .2s ease}.cgptx-mini-btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px #0000001f;color:#2563eb;border-color:#bfdbfe}.cgptx-mini-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}.cgptx-modal{position:fixed;inset:0;background:#00000080;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:2147483647}.cgptx-modal-box{width:min(840px,94vw);max-height:85vh;background:#fff;color:#1f2937;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 20px 50px #0000001a;padding:24px;display:flex;flex-direction:column;gap:16px;overflow:hidden;font-size:14px}.cgptx-modal-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #f3f4f6}.cgptx-modal-title{font-weight:700;font-size:18px;color:#111827}.cgptx-modal-actions{display:flex;gap:10px;align-items:center}.cgptx-chip{padding:6px 12px;border-radius:8px;border:1px solid #e5e7eb;background:#f9fafb;color:#4b5563;font-size:13px}.cgptx-list{flex:1;overflow:auto;border:1px solid #e5e7eb;border-radius:12px;background:#f9fafb}.cgptx-item{display:grid;grid-template-columns:24px 20px 1fr;gap:12px;padding:10px 14px;border-bottom:1px solid #e5e7eb;align-items:center;background:#fff;transition:background .15s}.cgptx-item:hover{background:#f3f4f6}.cgptx-item:last-child{border-bottom:none}.cgptx-item .title{font-weight:500;color:#1f2937;line-height:1.4}.cgptx-group{border-bottom:1px solid #e5e7eb;background:#fff}.cgptx-group:last-child{border-bottom:none}.cgptx-group-header{display:grid;grid-template-columns:24px 20px 1fr auto;align-items:center;gap:10px;padding:10px 14px;background:#f3f4f6;cursor:pointer;-webkit-user-select:none;user-select:none}.cgptx-group-header:hover{background:#e5e7eb}.cgptx-group-list{border-top:1px solid #e5e7eb}.cgptx-arrow{font-size:12px;color:#6b7280;transition:transform .2s}.group-title{font-weight:600;color:#374151}.group-count{color:#6b7280;font-size:12px;background:#e5e7eb;padding:2px 6px;border-radius:4px}.cgptx-item .meta{color:#6b7280;font-size:12px;display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}.cgptx-btn{border:1px solid #d1d5db;background:#fff;color:#374151;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:500;transition:all .15s;box-shadow:0 1px 2px #0000000d}.cgptx-btn:hover{background:#f9fafb;border-color:#9ca3af;color:#111827}.cgptx-btn.primary{background:#3b82f6;border-color:#2563eb;color:#fff;box-shadow:0 2px 4px #3b82f64d}.cgptx-btn.primary:hover{background:#2563eb}.cgptx-btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}.cgptx-progress-wrap{display:flex;flex-direction:column;gap:6px;margin-top:4px}.cgptx-progress-track{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden}.cgptx-progress-bar{height:100%;background:#3b82f6;width:0%;transition:width .3s ease}.cgptx-progress-text{font-size:12px;color:#6b7280;text-align:right}.cgptx-checkbox-wrapper{display:inline-flex;align-items:center;gap:8px;cursor:pointer;-webkit-user-select:none;user-select:none;font-size:14px;color:#374151;transition:color .2s}.cgptx-checkbox-wrapper:hover{color:#111827}.cgptx-checkbox-wrapper.disabled{opacity:.6;cursor:not-allowed}.cgptx-checkbox-input-wrapper{position:relative;width:18px;height:18px;display:flex;align-items:center;justify-content:center}.cgptx-checkbox-input{position:absolute;opacity:0;width:0;height:0;margin:0}.cgptx-checkbox-custom{width:18px;height:18px;border:2px solid #d1d5db;border-radius:4px;background:#fff;transition:all .2s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;justify-content:center}.cgptx-checkbox-wrapper:hover .cgptx-checkbox-custom{border-color:#9ca3af}.cgptx-checkbox-input:focus-visible+.cgptx-checkbox-custom{box-shadow:0 0 0 2px #fff,0 0 0 4px #3b82f6}.cgptx-checkbox-input:checked+.cgptx-checkbox-custom,.cgptx-checkbox-input:indeterminate+.cgptx-checkbox-custom{background:#3b82f6;border-color:#3b82f6}.cgptx-checkbox-icon{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.5);transition:all .2s cubic-bezier(.4,0,.2,1);position:absolute}.cgptx-checkbox-input:checked+.cgptx-checkbox-custom .cgptx-checkbox-icon.check{opacity:1;transform:scale(1)}.cgptx-checkbox-input:indeterminate+.cgptx-checkbox-custom .cgptx-checkbox-icon.minus{opacity:1;transform:scale(1)}.cgptx-list::-webkit-scrollbar{width:8px;height:8px}.cgptx-list::-webkit-scrollbar-track{background:transparent}.cgptx-list::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:4px}.cgptx-list::-webkit-scrollbar-thumb:hover{background:#9ca3af}.cgptx-mini-badges-col{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;align-items:flex-end}.cgptx-mini-badge.info{background:#e0f2fe;color:#0369a1;border-color:#bae6fd}";
   importCSS(styleCss);
+  importCSS(`
+    .cgptx-mini-wrap {
+      width: max-content;
+      max-width: calc(100vw - 8px);
+      max-height: calc(100vh - 8px);
+    }
+    .cgptx-mini-controls, .cgptx-mini-wrap .cgptx-mini-btn-row {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cgptx-mini-content {
+      max-width: 100%;
+      min-height: 0;
+      overflow: auto;
+      padding: 3px;
+    }
+    .cgptx-mini-content[hidden] { display: none; }
+    .cgptx-mini-control {
+      border: 1px solid #9ca3af;
+      border-radius: 8px;
+      padding: 4px 8px;
+      background: #fff;
+      color: #1f2937;
+      font: 600 12px/1.4 system-ui, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 2px 6px #0002;
+    }
+    button.cgptx-mini-control:hover { background: #eff6ff; }
+    .cgptx-mini-expand { display: inline-flex; align-items: center; gap: 4px; }
+    .cgptx-mini-expand svg { flex: none; }
+    .cgptx-mini-control:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+    .cgptx-mini-grip { cursor: grab; touch-action: none; user-select: none; }
+    .cgptx-mini-grip:active { cursor: grabbing; }
+  `);
   var f$2 = 0;
   function u$2(e2, t2, n2, o2, i, u2) {
     t2 || (t2 = {});
@@ -5550,10 +5586,111 @@ u$2("style", { children: `
             ` })
     ] });
   }
+  const PANEL_SETTINGS_KEY = "chatgpt_exporter_ptbr_panel";
+
+  function readPanelSettings() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PANEL_SETTINGS_KEY));
+      const { position, collapsed } = saved || {};
+      return {
+        position: Number.isFinite(position?.right) && Number.isFinite(position?.bottom) ? position : null,
+        collapsed: collapsed === true
+      };
+    } catch {
+      return { position: null, collapsed: false };
+    }
+  }
+
   function FloatingEntry() {
     const { status, refreshCredStatus } = useCredentialStatus();
     const autoSaveState = useAutoSave();
     const lastConvData = A$2(null);
+    const panel = A$2(null);
+    const drag = A$2(null);
+    const restoreFocus = A$2(false);
+    const toggleButton = A$2(null);
+    const [settings, setSettings] = d$1(readPanelSettings);
+    const [showAccount, setShowAccount] = d$1(false);
+
+    function placePanel(position) {
+      const width = document.documentElement.clientWidth;
+      const height = document.documentElement.clientHeight;
+      const clampOffset = (offset, space) => {
+        const margin = Math.min(4, Math.max(0, space / 2));
+        return Math.max(margin, Math.min(offset, space - margin));
+      };
+      const right = clampOffset(position?.right ?? 16, width - panel.current.offsetWidth);
+      const bottom = clampOffset(position?.bottom ?? 16, height - panel.current.offsetHeight);
+      panel.current.style.right = `${right}px`;
+      panel.current.style.bottom = `${bottom}px`;
+      return { right, bottom };
+    }
+
+    function updatePanelSettings(next) {
+      setSettings(next);
+      try {
+        localStorage.setItem(PANEL_SETTINGS_KEY, JSON.stringify(next));
+      } catch {
+        // The panel remains usable when storage is unavailable.
+      }
+    }
+
+    _$2(() => {
+      const reposition = () => placePanel(drag.current?.position ?? settings.position);
+      reposition();
+      const observer = new ResizeObserver(reposition);
+      observer.observe(panel.current);
+      window.addEventListener("resize", reposition);
+      return () => {
+        observer.disconnect();
+        window.removeEventListener("resize", reposition);
+      };
+    }, [settings]);
+
+    _$2(() => {
+      if (restoreFocus.current) {
+        toggleButton.current.focus({ preventScroll: true });
+        restoreFocus.current = false;
+      }
+    }, [settings.collapsed]);
+
+    function startDrag(event) {
+      if (event.button !== 0 || drag.current) return;
+      const bounds = panel.current.getBoundingClientRect();
+      drag.current = {
+        pointerId: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        right: document.documentElement.clientWidth - bounds.right,
+        bottom: document.documentElement.clientHeight - bounds.bottom,
+        position: null
+      };
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+
+    function moveDrag(event) {
+      const active = drag.current;
+      if (active?.pointerId !== event.pointerId) return;
+      active.position = placePanel({
+        right: active.right + active.x - event.clientX,
+        bottom: active.bottom + active.y - event.clientY
+      });
+    }
+
+    function finishDrag(event) {
+      const active = drag.current;
+      if (active?.pointerId !== event.pointerId) return;
+      drag.current = null;
+      if (active.position) {
+        updatePanelSettings({ ...settings, position: placePanel(active.position) });
+      }
+    }
+
+    function togglePanel() {
+      restoreFocus.current = true;
+      updatePanelSettings({ ...settings, collapsed: !settings.collapsed });
+    }
+
     const updateCache = (data) => {
       lastConvData.current = data;
     };
@@ -5576,9 +5713,68 @@ u$2("style", { children: `
       });
     }, []);
     const isOk = status.hasToken && status.hasAcc;
-    return u$2("div", { className: "cgptx-mini-wrap", children: [
-u$2(StatusPanel, { status, isOk }),
-u$2("div", { className: "cgptx-mini-btn-row", children: [
+    return u$2("div", { className: "cgptx-mini-wrap", ref: panel, children: [
+      u$2("div", { className: "cgptx-mini-controls", children: [
+        !settings.collapsed && u$2("span", {
+          className: "cgptx-mini-control cgptx-mini-grip",
+          title: "Arrastar painel do exportador",
+          onPointerDown: startDrag,
+          onPointerMove: moveDrag,
+          onPointerUp: finishDrag,
+          onPointerCancel: finishDrag,
+          onLostPointerCapture: finishDrag,
+          children: "Arrastar"
+        }),
+        u$2("button", {
+          type: "button",
+          className: settings.collapsed ? "cgptx-mini-control cgptx-mini-expand" : "cgptx-mini-control",
+          ref: toggleButton,
+          title: settings.collapsed ? "Expandir painel do exportador" : undefined,
+          "aria-controls": "cgptx-mini-content",
+          "aria-expanded": !settings.collapsed,
+          "aria-label": settings.collapsed ? "Expandir painel do exportador" : "Recolher painel do exportador",
+          onClick: togglePanel,
+          children: settings.collapsed ? [
+            u$2("svg", {
+              width: 14,
+              height: 14,
+              viewBox: "0 0 24 24",
+              fill: "none",
+              stroke: "currentColor",
+              strokeWidth: 2,
+              strokeLinecap: "round",
+              strokeLinejoin: "round",
+              "aria-hidden": "true",
+              children: u$2("path", {
+                d: "M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8zm13 1h2a2.5 2.5 0 0 1 0 5h-2M3 22h16M8 3v2m5-2v2"
+              })
+            }),
+            "GPT Exporter"
+          ] : "Recolher"
+        })
+      ] }),
+      u$2("div", { id: "cgptx-mini-content", className: "cgptx-mini-content", hidden: settings.collapsed, children: [
+        u$2("div", { className: "cgptx-mini-controls", children: [
+          u$2("button", {
+            type: "button",
+            className: "cgptx-mini-control",
+            onClick: () => updatePanelSettings({ ...settings, position: null }),
+            children: "Restaurar posição"
+          }),
+          u$2("button", {
+            type: "button",
+            className: "cgptx-mini-control",
+            "aria-expanded": showAccount && !settings.collapsed,
+            "aria-controls": "cgptx-mini-account",
+            onClick: () => setShowAccount(!showAccount),
+            children: showAccount ? "Ocultar conta" : "Mostrar conta"
+          })
+        ] }),
+        u$2("div", {
+          id: "cgptx-mini-account",
+          children: showAccount && !settings.collapsed && u$2(StatusPanel, { status, isOk })
+        }),
+        u$2("div", { className: "cgptx-mini-btn-row", children: [
 u$2(
           ExportJsonButton,
           {
@@ -5595,6 +5791,7 @@ u$2(
           }
         ),
 u$2(ActionButtons, { autoSaveState })
+        ] })
       ] })
     ] });
   }
